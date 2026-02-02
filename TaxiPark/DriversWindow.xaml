@@ -1,0 +1,74 @@
+﻿<Window x:Class="TaxiPark.DriversWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaxiPark"
+        mc:Ignorable="d"
+       Title="Водители таксопарка" Height="650" Width="800" Background="#ffffff">
+    <StackPanel>
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <TextBlock Text="👨‍✈️ ВОДИТЕЛИ" Margin="10" FontSize="55" FontWeight="Black" Foreground="#3498DB"/>
+        </StackPanel>
+        <ScrollViewer Height="350">
+            <ItemsControl x:Name="DriversList" Width="750">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Background="#E3F2FD" Margin="5">
+                            <StackPanel Width="500" Margin="10">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding LastName}" FontSize="18" FontWeight="Bold" Foreground="#1565C0"/>
+                                    <TextBlock Text=" " FontSize="18" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding FirstName}" FontSize="18" FontWeight="Bold" Foreground="#1565C0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Phone, StringFormat=📞 Телефон: {0}}"  TextWrapping="Wrap" Margin="0,0,0,8" Foreground="#424242"/>
+                                <TextBlock Text="{Binding LicenseNumber, StringFormat=📄 В/у: {0}}" Margin="0,0,0,8" Foreground="#424242"/>
+                                <TextBlock Text="{Binding LicenseExpiryDate, StringFormat=📅 В/у действует до: {0:dd.MM.yyyy}}" Margin="0,0,0,8" Foreground="#424242"/>
+                                <TextBlock Text="{Binding HireDate, StringFormat=📝 Принят: {0:dd.MM.yyyy}}" Margin="0,0,0,8" Foreground="#424242"/>
+                                <TextBlock Text="{Binding Trips.Count, StringFormat=🚕 Выполнено поездок: {0}}" Foreground="#424242" />
+                            </StackPanel>
+                            <StackPanel Width="160" Height="200" Margin="5" Background="#2C3E50">
+                                <TextBlock Text="СТАТУС" FontSize="24" TextAlignment="Center" Foreground="White" Margin="0,10,0,5"/>
+                                <TextBlock Text="{Binding IsActive}" 
+                                           FontSize="32" 
+                                           TextAlignment="Center" 
+                                           FontWeight="Black"
+                                           Foreground="{Binding IsActive}"
+                                           Margin="0,20,0,0"/>
+                                <TextBlock Text="{Binding Cars.Count, StringFormat=🚗 Авто: {0}}" 
+                                           FontSize="18" 
+                                           TextAlignment="Center" 
+                                           Foreground="#BDC3C7"
+                                           Margin="0,20,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Background="#FFF3E0">
+                <TextBlock Text="🔍 Поиск водителя" Margin="10" FontWeight="Bold" FontSize="14" Foreground="#E65100"/>
+                <TextBox x:Name="txtSearch" Width="200" Margin="10" TextChanged="txtSearch_TextChanged" BorderBrush="#FF9800"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Background="#FFF3E0">
+                <TextBlock Text="📊 Сортировка по дате приема" Margin="10" FontSize="14" FontWeight="Bold" Foreground="#E65100"/>
+                <Button Content="⬆ Старые" Margin="10" Click="Asc_Click"  Background="#FFCC80" FontSize="14" FontWeight="Bold" Width="130" Foreground="#BF360C"/>
+                <Button Content="⬇ Новые" Margin="10" Click="Desc_Click"  Background="#FFCC80" FontSize="14" FontWeight="Bold" Width="130" Foreground="#BF360C"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Background="#FFF3E0">
+                <TextBlock Text="🎯 Фильтрация по статусу" Margin="10" FontSize="14" FontWeight="Bold" Foreground="#E65100"/>
+                <ComboBox Name="ListStatus" Margin="10" SelectionChanged="ListStatus_SelectionChanged" Background="#FFE0B2">
+                    <ComboBoxItem Content="Все водители"/>
+                    <ComboBoxItem Content="Активные"/>
+                    <ComboBoxItem Content="Неактивные"/>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Margin="20" Orientation="Horizontal">
+                <Button Content="➕ Добавить водителя" Width="200" Margin="5" Click="AddDrivers_Click" Background="#4CAF50" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                <Button Content="🚕 Поездки" Width="200" Margin="5" Click="Trips_Click"  Background="#2196F3" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                <Button Content="🚗 Автопарк" Width="200" Margin="5" Click="Cars_Click"  Background="#9C27B0" FontSize="14" FontWeight="Bold" Foreground="White"/>
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</Window>

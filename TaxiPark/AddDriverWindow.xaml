@@ -1,0 +1,56 @@
+﻿<Window x:Class="TaxiPark.AddDriverWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaxiPark"
+        mc:Ignorable="d"
+          Title="Добавление водителя" Height="500" Width="450"
+        Background="LightCyan">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="400" Margin="20">
+
+            <TextBlock Text="👨‍✈️ Добавление нового водителя" 
+                      FontSize="18" 
+                      FontWeight="Bold" 
+                      Foreground="DodgerBlue"
+                      TextAlignment="Center"
+                      Margin="0,0,0,15"/>
+            <TextBlock Text="📋 Личные данные" FontWeight="Bold" Foreground="Navy" Margin="0,0,0,5"/>
+
+            <TextBlock Text="Фамилия:" Foreground="DarkSlateGray"/>
+            <TextBox Text="{Binding LastName}" Background="White" BorderBrush="Gray"/>
+
+            <TextBlock Text="Имя:" Foreground="DarkSlateGray"/>
+            <TextBox Text="{Binding FirstName}" Background="White" BorderBrush="Gray"/>
+
+            <TextBlock Text="📱 Телефон:" Foreground="DarkSlateGray"/>
+            <TextBox Text="{Binding Phone}" Background="White" BorderBrush="Gray"/>
+            <TextBlock Text="📄 Водительское удостоверение" FontWeight="Bold" Foreground="Navy" Margin="0,10,0,5"/>
+
+            <TextBlock Text="Номер В/У:" Foreground="DarkSlateGray"/>
+            <TextBox Text="{Binding LicenseNumber}" Background="White" BorderBrush="Gray"/>
+
+            <TextBlock Text="📅 Дата приема:" Foreground="DarkSlateGray"/>
+            <DatePicker SelectedDate="{Binding HireDate}" Background="White" BorderBrush="Gray"/>
+
+            <TextBlock Text="📅 В/У действует до:" Foreground="DarkSlateGray"/>
+            <DatePicker SelectedDate="{Binding LicenseExpiryDate}" Background="White" BorderBrush="Gray"/>
+            <TextBlock Text="⚡ Статус" FontWeight="Bold" Foreground="Navy" Margin="0,10,0,5"/>
+
+            <CheckBox Content="✅ Водитель активен" 
+                     IsChecked="{Binding IsActive}"
+                     Foreground="DarkGreen"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="💾 Сохранить" 
+                       Width="120" 
+                       Click="Save_Click"
+                       Background="LimeGreen"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Margin="5"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

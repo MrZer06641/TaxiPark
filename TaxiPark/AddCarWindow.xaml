@@ -1,0 +1,98 @@
+﻿<Window x:Class="TaxiPark.AddCarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaxiPark"
+        mc:Ignorable="d"
+        Title="Добавление автомобиля" Height="600" Width="500"
+        Background="#F5F7FA">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="400" Margin="20">
+            <Border Background="#3498DB" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                <TextBlock Text="🚗 Добавление нового автомобиля" 
+                          FontSize="18" 
+                          FontWeight="Bold" 
+                          Foreground="White"
+                          TextAlignment="Center"/>
+            </Border>
+            <TextBlock Text="📋 Основная информация" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,5"/>
+
+            <TextBlock Text="Государственный номер:" Foreground="#34495E"/>
+            <TextBox Text="{Binding LicensePlate}" Background="White" BorderBrush="#BDC3C7"/>
+
+            <TextBlock Text="Марка автомобиля:" Foreground="#34495E"/>
+            <TextBox Text="{Binding Brand}" Background="White" BorderBrush="#BDC3C7"/>
+
+            <TextBlock Text="Модель автомобиля:" Foreground="#34495E"/>
+            <TextBox Text="{Binding Model}" Background="White" BorderBrush="#BDC3C7"/>
+            <TextBlock Text="🔧 Технические характеристики" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,5"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Год выпуска:" Foreground="#34495E"/>
+                    <TextBox Text="{Binding Year}" Background="White" BorderBrush="#BDC3C7"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <TextBlock Text="Цвет:" Foreground="#34495E"/>
+                    <TextBox Text="{Binding Color}" Background="White" BorderBrush="#BDC3C7"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Тип автомобиля:" Foreground="#34495E"/>
+            <TextBox Text="{Binding VehicleType}" Background="White" BorderBrush="#BDC3C7"/>
+
+            <TextBlock Text="📅 Регистрация и страховка" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,5"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дата регистрации:" Foreground="#34495E"/>
+                    <DatePicker SelectedDate="{Binding RegistrationDate}" Background="White" BorderBrush="#BDC3C7"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <TextBlock Text="Страховка до:" Foreground="#34495E"/>
+                    <DatePicker SelectedDate="{Binding InsuranceExpiryDate}" Background="White" BorderBrush="#BDC3C7"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="👨‍✈️ Водитель" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,5"/>
+
+            <TextBlock Text="Ответственный водитель:" Foreground="#34495E"/>
+            <ComboBox x:Name="ListDriver"
+                     DisplayMemberPath="FullName"
+                     SelectedValuePath="DriverId"
+                     SelectedValue="{Binding DriverId}"
+                     Background="White" BorderBrush="#BDC3C7"/>
+
+            <TextBlock Text="⚡ Статус" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,5"/>
+
+            <CheckBox Content="✅ Автомобиль активен" 
+                     IsChecked="{Binding IsActive}"
+                     Foreground="#34495E"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button Content="💾 Сохранить" 
+                       Width="120" 
+                       Click="Save_Click"
+                       Background="#2ECC71"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Margin="5"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
